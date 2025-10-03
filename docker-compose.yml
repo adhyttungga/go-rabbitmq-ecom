@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  postgresql:
+    image: postgres:13-alpine
+    container_name: ecom-postgres
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=123456
+    volumes: 
+      - ecom_pgdata:/var/lib/postgresql/data
+    networks:
+      - ecom_network
+  
+  rabbitmq:
+    image: 'rabbitmq:3.6-management-alpine'
+    container_name: ecom-rabbitmq
+    ports:
+      - 5672:5672
+      - 15672:15672
+    networks:
+      - ecom_network
+
+networks:
+  ecom_network:
+    driver: bridge
+
+volumes:
+  - ecom_pgdata:

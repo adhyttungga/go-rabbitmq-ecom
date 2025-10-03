@@ -1,0 +1,40 @@
+rabbitmq:
+  host: ecom-rabbitmq
+  port: 5672
+  user: guest
+  password: guest
+  exchange: ecom-exchange
+  queue: order-queue
+  worker_pool_size: 24
+
+postgres:
+  host: ecom-postgres
+  port: 5432
+  user: user
+  password: 123456
+  database: ecom-db
+  ssl: false
+  driver: pgx
+
+logger:
+  development: true
+  disable_caller: false
+  disable_stacktrace: false
+  encoding: json
+  level: info
+
+server:
+  version: 1.0.0
+  port: 5000
+  p_prof_port: 5555
+  mode: development
+  read_timeout: 5
+  write_timeout: 5
+  ssl: true
+  ctx_default_timeout: 12
+  csrf: true
+  debug: false
+  max_connection_idle: 5
+  timeout: 15
+  max_connection_age: 5
+  time: 120
